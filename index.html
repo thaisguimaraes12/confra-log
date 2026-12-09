@@ -16,13 +16,17 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 button{font-family:inherit}
 .hide{display:none!important}
-.one{min-height:100vh;min-height:100svh;max-width:480px;margin:0 auto;padding:clamp(14px,3.2vh,30px) 24px clamp(12px,2.4vh,22px);display:flex;flex-direction:column;justify-content:space-between;text-align:center;background:radial-gradient(ellipse at 50% 0%,#fff1e0 0%,var(--paper) 58%)}
+body{background:radial-gradient(ellipse at 50% 0%,#ffeed9 0%,var(--paper) 60%) fixed}
+.one{position:relative;z-index:1;min-height:100vh;min-height:100svh;max-width:480px;margin:0 auto;padding:clamp(12px,2.6vh,26px) 24px clamp(10px,2vh,20px);display:flex;flex-direction:column;justify-content:space-between;text-align:center}
 .one>*{animation:in .9s cubic-bezier(.2,.8,.2,1) both}
 .one>:nth-child(1){animation-delay:.05s}.one>:nth-child(2){animation-delay:.2s}.one>:nth-child(3){animation-delay:.35s}.one>:nth-child(4){animation-delay:.5s}.one>:nth-child(5){animation-delay:.65s}
 @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .logos{display:flex;align-items:center;justify-content:center;gap:18px}
 .logos img{height:clamp(34px,5.4vh,46px);width:auto;display:block}
 .logos i{width:1px;height:30px;background:var(--line)}
+.logos{align-items:center}
+.logos img:first-child{height:clamp(26px,4vh,34px);position:relative;top:calc(clamp(26px,4vh,34px)*.34)}
+.logos img:last-child{height:clamp(38px,6vh,50px)}
 .eb{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--or-d)}
 .eb::before,.eb::after{content:"";width:24px;height:1px;background:currentColor;opacity:.55}
 h1{margin:clamp(6px,1.4vh,12px) 0 0;font:300 clamp(1.9rem,4.6vh,2.5rem)/1.08 var(--sans);color:var(--navy);letter-spacing:-.01em}
@@ -38,9 +42,9 @@ h1 em{font-style:normal;color:var(--or)}
 .lk:hover{color:var(--or-d);border-color:var(--or-d)}
 .fal{margin:clamp(6px,1.2vh,10px) 0 0;font-size:.78rem;color:var(--mute)}
 .fal b{color:var(--or-d);font-weight:700}
-.msg{margin:0;font:400 .84rem/1.55 var(--sans);color:var(--ink)}
+.msg{margin:clamp(10px,1.8vh,16px) 0 0;font:400 .84rem/1.55 var(--sans);color:var(--ink)}
 .msg b{color:var(--or-d);font-weight:700}
-.card{padding:16px 16px 12px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(11,19,70,.08);border:1px solid #f1ece2;text-align:left}
+.card{margin-top:clamp(14px,2.6vh,24px);padding:16px 16px 12px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(11,19,70,.08);border:1px solid #f1ece2;text-align:left}
 .lbl{margin:0 0 8px;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);font-weight:700}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .op{padding:13px 8px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--mute);font:700 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:all .2s}
@@ -114,6 +118,44 @@ body.wait .one>*{animation-play-state:paused}
 .gstage.open~.ghint,.ghint.go{animation:none;opacity:0}
 @keyframes fade{from{opacity:.35}to{opacity:1}}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:100}
+.adm .stats div{border-radius:14px;padding:16px 0}
+.adm .stats .s1{background:#e6f0fc}.adm .stats .s1 b{color:#1d62b5}
+.adm .stats .s2{background:#eef0f4}.adm .stats .s2 b{color:#5b6378}
+.adm .stats .s3{background:var(--or-s)}.adm .stats .s3 b{color:var(--or-d)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.pb{padding:13px 10px;border:1.5px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy);font:700 .8rem var(--sans);cursor:pointer}
+.pb.solid{background:var(--navy);color:#fff}
+.busca{display:block;width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:500 .95rem var(--sans);color:var(--navy);outline:0;margin-bottom:12px}
+.busca:focus{border-color:var(--or)}
+.chips{display:flex;gap:8px;margin-bottom:8px}
+.chips button{padding:8px 16px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--mute);font:700 .76rem var(--sans);cursor:pointer}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.rw{display:flex;align-items:center;gap:12px;padding:12px 0}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 .85rem var(--sans);background:#e6f0fc;color:#1d62b5}
+.av.no{background:#eef0f4;color:#5b6378}
+.rw .tx{flex:1;min-width:0}
+.rw .n{padding-right:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw .m{font-size:.78rem;color:var(--mute)}
+.bd{flex:none;padding:5px 12px;border-radius:99px;font:800 .68rem var(--sans);letter-spacing:.06em;text-transform:uppercase;background:#e6f0fc;color:#1d62b5}
+.bd.no{background:#eef0f4;color:#5b6378}
+.rw .x{position:static;flex:none;border:0;background:none;color:#a0a6b5;font-size:1.3rem;cursor:pointer;padding:0 2px}
+.sair{display:block;margin:26px auto 0;border:0;background:none;color:var(--mute);font:600 .8rem var(--sans);text-decoration:underline;cursor:pointer}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:290px;margin:clamp(8px,1.6vh,14px) auto 0}
+.cd div{padding:7px 0 6px;border-radius:12px;background:var(--or-s)}
+.cd div:nth-child(even){background:#e6f0fc}
+.cd b{display:block;font:800 1.25rem/1.1 var(--sans);color:var(--navy);font-variant-numeric:tabular-nums}
+.cd b.flip{animation:flip .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{opacity:0;transform:translateY(-40%)}to{opacity:1;transform:none}}
+.cd small{font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700}
+h1 b{background:linear-gradient(100deg,#0b1346 38%,#ff7a1a 50%,#0b1346 62%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 5s ease-in-out infinite}
+h1 b em{-webkit-text-fill-color:#ff7a1a}
+@keyframes sheen{0%,35%{background-position:120% 0}75%,100%{background-position:-20% 0}}
+.go{position:relative;overflow:hidden}
+.go::after{content:"";position:absolute;top:0;left:-60%;width:36%;height:100%;background:linear-gradient(100deg,transparent,#ffffff88,transparent);transform:skewX(-20deg);animation:shine 3.6s infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.links .lk.ic{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;letter-spacing:.08em;font-size:.66rem;padding:10px 14px;border:1.5px solid var(--navy);border-radius:99px;background:#fff;transition:all .2s}
+.links .lk.ic:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.links{gap:10px}
 </style>
 </head>
 <body class="wait">
@@ -138,8 +180,11 @@ body.wait .one>*{animation-play-state:paused}
   <div class="info">
     <p class="dt">21 de dezembro de 2026<span>Segunda-feira · 19h</span></p>
     <p class="loc">Zio Cucina<span>Avenida Ininga, 717, Teresina - PI</span></p>
-    <div class="links"><a class="lk" id="btnMapa" target="_blank" rel="noopener">Como chegar</a><button class="lk" id="btnCal" type="button">Salvar na agenda</button></div>
-    <p class="fal" id="fal">&nbsp;</p>
+    <div class="links"><a class="lk ic" id="btnMapa" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a><button class="lk ic" id="btnCal" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Salvar na agenda</button></div>
+    <div class="cd" id="cd">
+      <div><b id="cdD">--</b><small>dias</small></div><div><b id="cdH">--</b><small>horas</small></div><div><b id="cdM">--</b><small>min</small></div><div><b id="cdS">--</b><small>seg</small></div>
+    </div>
+    <p class="fal hide" id="fal"></p>
   </div>
 
   <p class="msg">É tempo de celebrar as conquistas, fortalecer nossa parceria e compartilhar bons momentos. Convidamos você para nossa confraternização! <b>Contamos com a sua presença!</b></p>
@@ -173,12 +218,15 @@ body.wait .one>*{animation-play-state:paused}
   </div>
   <div id="admView" class="hide">
     <div class="stats">
-      <div><b id="sConfN">0</b><small>Vão</small></div>
-      <div><b id="sNao">0</b><small>Não vão</small></div>
-      <div><b id="sTot">0</b><small>Respostas</small></div>
+      <div class="s1"><b id="sConfN">0</b><small>Vão</small></div>
+      <div class="s2"><b id="sNao">0</b><small>Não vão</small></div>
+      <div class="s3"><b id="sTot">0</b><small>Respostas</small></div>
     </div>
-    <div class="bar"><button class="lk" id="btnAtu" type="button">Atualizar</button><button class="lk" id="btnCsv" type="button">Baixar CSV</button><button class="lk" id="btnSair" type="button">Sair</button></div>
+    <div class="acts"><button class="pb" id="btnAtu" type="button">Atualizar</button><button class="pb solid" id="btnCsv" type="button">Baixar CSV</button></div>
+    <input class="busca" id="busca" type="search" placeholder="Buscar por nome">
+    <div class="chips" id="chips"><button type="button" data-f="todos" class="on">Todos</button><button type="button" data-f="Sim">Vão</button><button type="button" data-f="Não">Não vão</button></div>
     <div id="lista"></div>
+    <button class="sair" id="btnSair" type="button">Sair do organizador</button>
   </div>
 </div></div>
 <script>
@@ -195,13 +243,14 @@ async function api(acao, body){
 
 // ---- datas (Brasília): evento 21/12/2026 19h; prazo até o fim de 16/12 ----
 const ALVO = Date.UTC(2026,11,21,22,0,0), FIM = Date.UTC(2026,11,22,3,0,0), PRAZO = Date.UTC(2026,11,17,3,0,0);
+function num(el, v){ v = String(v); if(el.textContent !== v){ el.textContent = v; el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); } }
 function faltam(){
-  const ms = ALVO - Date.now(); let h;
-  if(ms <= 0) h = Date.now() < FIM ? "<b>É hoje!</b>" : "Confra realizada";
-  else { const d = Math.floor(ms/86400000); h = d >= 1 ? "Faltam <b>" + d + (d === 1 ? " dia" : " dias") + "</b>" : "<b>É hoje!</b>"; }
-  $("fal").innerHTML = h;
+  const now = Date.now(), ms = ALVO - now;
+  if(ms <= 0){ $("cd").classList.add("hide"); const f = $("fal"); f.classList.remove("hide"); f.innerHTML = now < FIM ? "<b>É hoje! Boa confra!</b>" : "Confra realizada. Obrigado a todos."; return; }
+  const s = Math.floor(ms/1000), p = n => String(n).padStart(2,"0");
+  num($("cdD"), Math.floor(s/86400)); num($("cdH"), p(Math.floor(s%86400/3600))); num($("cdM"), p(Math.floor(s%3600/60))); num($("cdS"), p(s%60));
 }
-faltam(); setInterval(faltam, 60000);
+faltam(); setInterval(faltam, 1000);
 const fechado = Date.now() >= PRAZO;
 if(fechado){ $("boxForm").classList.add("hide"); $("boxFechado").classList.remove("hide"); }
 $("btnMapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Zio Cucina, Avenida Ininga, 717, Teresina, PI");
@@ -221,7 +270,7 @@ const st = {pres:""};
 function mostraErro(m){ const e = $("err"); e.textContent = m; e.classList.remove("hide"); }
 function sel(){ document.querySelectorAll("[data-pres]").forEach(b => b.classList.toggle("on", b.dataset.pres === st.pres)); }
 $("boxForm").addEventListener("click", e => {
-  const p = e.target.closest("[data-pres]"); if(p){ st.pres = p.dataset.pres; $("err").classList.add("hide"); sel(); }
+  const p = e.target.closest("[data-pres]"); if(p){ st.pres = p.dataset.pres; $("err").classList.add("hide"); sel(); if(st.pres === "Sim"){ const r = p.getBoundingClientRect(); confete(28, r.left + r.width/2, r.top); } }
 });
 async function envia(){
   $("err").classList.add("hide");
@@ -249,6 +298,7 @@ $("nome").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDef
 if(fechado) $("btnAlt").classList.add("hide");
 $("btnAlt").onclick = () => { $("boxOk").classList.add("hide"); $("boxForm").classList.remove("hide"); };
 try{ const n = localStorage.getItem("confra_nome"); if(n) $("nome").value = n; }catch(_){}
+
 
 // ---- caixa de presente ----
 const REDUZ = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -303,16 +353,22 @@ async function carrega(){
     err.textContent = ex.message.includes("senha") ? "Senha incorreta." : ex.message; err.classList.remove("hide");
   }
 }
+let filtro = "todos";
 function render(){
   const sim = dados.filter(d => d.presenca === "Sim");
   $("sConfN").textContent = sim.length; $("sTot").textContent = dados.length; $("sNao").textContent = dados.length - sim.length;
-  $("lista").innerHTML = dados.length ? dados.map(d => {
+  const q = $("busca").value.trim().toLowerCase();
+  const lista = dados.filter(d => (filtro === "todos" || d.presenca === filtro) && (!q || d.nome.toLowerCase().includes(q)));
+  const ini = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(p => p[0]).join("").toUpperCase();
+  $("lista").innerHTML = lista.length ? lista.map(d => {
+    const v = d.presenca === "Sim";
     const dt = new Date(d.atualizado_em || d.criado_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-    return '<div class="rw"><button class="x" title="Excluir" data-id="'+d.id+'">×</button><div class="n">'+esc(d.nome)+'</div>'
-      + '<span class="tag'+(d.presenca==="Sim"?"":" no")+'">'+(d.presenca==="Sim"?"Vai":"Não vai")+'</span>'
-      + '<div class="m">'+dt+'</div></div>';
-  }).join("") : '<p class="vazio">Nenhuma resposta ainda.</p>';
+    return '<div class="rw"><div class="av'+(v?"":" no")+'">'+esc(ini(d.nome))+'</div><div class="tx"><div class="n">'+esc(d.nome)+'</div><div class="m">'+dt+'</div></div>'
+      + '<span class="bd'+(v?"":" no")+'">'+(v?"Vai":"Não vai")+'</span><button class="x" title="Excluir" data-id="'+d.id+'">×</button></div>';
+  }).join("") : '<p class="vazio">'+(dados.length ? "Nada encontrado." : "Nenhuma resposta ainda.")+'</p>';
 }
+$("busca").addEventListener("input", render);
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; filtro = b.dataset.f; document.querySelectorAll("#chips button").forEach(x => x.classList.toggle("on", x === b)); render(); });
 $("lista").addEventListener("click", async e => {
   const id = e.target.dataset && e.target.dataset.id; if(!id) return;
   if(!confirm("Excluir esta resposta?")) return;
